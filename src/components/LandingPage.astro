@@ -1,0 +1,21 @@
+---
+import HeaderHero from './HeaderHero.astro';
+import IntroductionBenefits from './IntroductionBenefits.astro';
+import Showcase from './Showcase.astro';
+import FaqFooter from './FaqFooter.astro';
+import Layout from '../layouts/Layout.astro';
+import { messages, type Locale } from '../i18n';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = messages[locale];
+---
+<Layout {locale} {copy}>
+	<HeaderHero {locale} {copy} />
+	<IntroductionBenefits {copy} />
+	<Showcase {copy} />
+	<FaqFooter {copy} />
+</Layout>

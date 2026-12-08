@@ -20,6 +20,10 @@ html {
     font-family: "Ubuntu", sans-serif;
 }
 
+html:lang(fa) {
+    font-family: "Vazirmatn", sans-serif;
+}
+
 header{
     /* background-color: #fff;
     color: #000; */
@@ -42,9 +46,17 @@ header{
 .theme-toggle:hover { border-color: #d8b4fe; }
 .theme-toggle:focus-visible { outline: 2px solid #a855f7; outline-offset: 3px; }
 .theme-toggle svg { width: 1.125rem; height: 1.125rem; flex: none; }
-.theme-icon-moon, html[data-theme="light"] .theme-icon-sun { display: none; }
-html[data-theme="light"] .theme-icon-moon { display: block; }
+.theme-icon-moon,
+.theme-label-dark,
+html[data-theme="light"] .theme-icon-sun,
+html[data-theme="light"] .theme-label-light { display: none; }
+html[data-theme="light"] .theme-icon-moon,
+html[data-theme="light"] .theme-label-dark { display: block; }
 html[data-theme="light"] .theme-toggle { background: #fff; color: #4c1d70; border-color: #8056a0; }
+
+#collapse-btn svg { width: 1.5rem; height: 1.5rem; }
+#collapse-btn[aria-expanded="false"] .menu-icon-close,
+#collapse-btn[aria-expanded="true"] .menu-icon-open { display: none; }
 
 .site-logo {
     background-color: #808080;
@@ -214,31 +226,34 @@ header > .collapsible-header{
     padding: 15px 18px;
     width: 100%;
     border: none;
-    text-align: left;
-    outline: none;
-    transition: height 0.4s;
+    text-align: start;
+    gap: 1rem;
 }
 
 .faq .content {
-    padding: 0px 18px;
+    display: grid;
+    grid-template-rows: 0fr;
     color: #e4e4e4;
-    height: max-content;
-    overflow: hidden;
-    background-color: transparent;
-    text-align: justify;
-    max-height: 0px;
-    transition: max-height 0.4s, padding 0.4s;
+    text-align: start;
+    visibility: hidden;
+    transition: grid-template-rows 0.4s, visibility 0.4s;
 }
 
-.faq-accordion .active,
-.faq-accordion:hover {
-    /* background-color: #2e2c2c; */
+.faq .content > p {
+    min-height: 0;
+    overflow: hidden;
+    padding-inline: 18px;
+}
+
+.faq-accordion[aria-expanded="true"] + .content {
+    grid-template-rows: 1fr;
+    visibility: visible;
 }
 
 @media not all and (min-width: 1024px) {
     header .collapsible-header {
         position: fixed;
-        right: 0px;
+        inset-inline-end: 0;
         flex-direction: column;
         opacity: 0;
         height: 100vh;
@@ -272,8 +287,51 @@ header > .collapsible-header{
     box-shadow: 0 20px 40px rgba(126, 34, 206, 0.2);
 }
 
+.lightbox-overlay[open] {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 20px;
+    background: rgb(0 0 0 / 90%);
+    color: #e5e7eb;
+}
+
 .lightbox-content {
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    text-align: center;
     animation: lightboxFadeIn 0.3s ease;
+}
+
+.lightbox-image {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+#lightbox-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.lightbox-description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #d1d5db;
+}
+
+.close-lightbox {
+    position: absolute;
+    inset-block-start: 20px;
+    inset-inline-end: 20px;
+    color: white;
+    font-size: 2rem;
 }
 
 @keyframes lightboxFadeIn {
