@@ -51,3 +51,10 @@ No automated test suite is configured. Run `npm run build` to check the static b
 ## Attribution
 
 The site is based on a template from [awesome-landing-pages](https://github.com/PaulleDemon/awesome-landing-pages).
+
+## Translations
+
+English is served at `/` and Persian at `/fa/`. Astro renders both from the same
+components. Edit `src/i18n/en.json` or `src/i18n/fa.json` to change the copy.
+Keep the same keys in both files when adding text. The Persian page uses a
+right-to-left layout and loads Vazirmatn from Google Fonts.
